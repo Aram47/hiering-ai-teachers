@@ -1,0 +1,103 @@
+/* Motion layer. Everything here is progressive enhancement and is switched off for prefers-reduced-motion. */
+:root { --ease: cubic-bezier(.2, .7, .2, 1); --ease-spring: cubic-bezier(.34, 1.56, .64, 1); interpolate-size: allow-keywords; }
+
+/* scroll progress */
+.progress { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 60; background: var(--blue); transform-origin: left; transform: scaleX(var(--p, 0)); pointer-events: none; }
+
+/* nav */
+.nav { transition: padding .3s var(--ease), box-shadow .3s var(--ease), background .3s; }
+.nav-wrap.scrolled .nav { padding: 5px 8px; box-shadow: 0 10px 34px rgba(0,0,0,.45); }
+nav a { transition: background .2s, color .2s; }
+nav a[aria-current="true"] { background: #000; color: #fff; }
+.logo-mark { transition: transform .4s var(--ease-spring); }
+.logo:hover .logo-mark { transform: rotate(-12deg) scale(1.08); }
+
+/* buttons */
+.btn { transition: transform .25s var(--ease-spring), background .2s, border-color .2s, box-shadow .25s; }
+.btn:hover { box-shadow: 0 10px 24px rgba(30, 102, 238, .35); }
+.btn-ghost:hover { box-shadow: none; }
+.btn:active { transform: translateY(0) scale(.97); transition-duration: .08s; }
+.float-cta { transition: opacity .3s, transform .45s var(--ease-spring), visibility .3s; }
+.float-cta:hover { transform: translateX(-50%) translateY(-3px); }
+.float-go { transition: transform .3s var(--ease-spring); }
+.float-cta:hover .float-go { transform: translateX(3px) rotate(-8deg); }
+
+/* hero entrance (CSS only, uses `translate` so rotated cards keep their rotation) */
+@keyframes rise { from { opacity: 0; translate: 0 28px; } }
+@keyframes pop { from { opacity: 0; translate: 0 36px; scale: .94; } }
+.hero-copy > * { animation: rise .8s var(--ease) backwards; }
+.hero-copy > :nth-child(1) { animation-delay: .05s; }
+.hero-copy > :nth-child(2) { animation-delay: .15s; }
+.hero-copy > :nth-child(3) { animation-delay: .3s; }
+.hero-copy > :nth-child(4) { animation-delay: .42s; }
+.hero-copy > :nth-child(5) { animation-delay: .52s; }
+.lesson .pill-tag, .lesson h2 { animation: rise .8s var(--ease) .3s backwards; }
+.lc { animation: pop .9s var(--ease-spring) backwards; }
+.lc:nth-child(1) { animation-delay: .45s; } .lc:nth-child(2) { animation-delay: .6s; } .lc:nth-child(3) { animation-delay: .75s; }
+.lc { transition: transform .45s var(--ease-spring), box-shadow .3s; }
+@media (min-width: 980px) {
+  .lc:hover { transform: rotate(0deg) translateX(0) scale(1.03); box-shadow: 0 18px 40px rgba(0,0,0,.45); z-index: 1; position: relative; }
+}
+
+/* marquee: pause on hover */
+.band:hover .band-track { animation-play-state: paused; }
+
+/* scroll reveal. Hidden only when JS is on AND the observer works (app.js removes .js otherwise). */
+html.js .reveal { opacity: 0; translate: 0 32px; transition: opacity .7s var(--ease), translate .7s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+html.js .reveal.in { opacity: 1; translate: 0 0; }
+html.js .lessonbar.reveal { translate: 0 0; clip-path: inset(0 100% 0 0 round 999px); transition: clip-path 1s var(--ease), opacity .4s; }
+html.js .lessonbar.reveal.in { clip-path: inset(0 0 0 0 round 999px); }
+
+/* cards and tracks */
+.card, .track, .steps-cards li { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.card:hover, .track:hover, .steps-cards li:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(0,0,0,.18); }
+.big-n { transition: transform .5s var(--ease-spring); transform-origin: left bottom; }
+.track:hover .big-n { transform: scale(1.08) rotate(-3deg); }
+.steps .n { transition: transform .4s var(--ease-spring); }
+.steps li:hover .n { transform: scale(1.15) rotate(-8deg); }
+.numbers .num { font-variant-numeric: tabular-nums; }
+
+/* fit checker */
+.checks label { transition: background .2s, color .2s, border-color .2s, transform .25s var(--ease-spring); }
+.checks label:hover { transform: translateX(4px); }
+.checks label:active { transform: scale(.98); }
+input[type="checkbox"] { transition: transform .25s var(--ease-spring); }
+input[type="checkbox"]:checked { transform: scale(1.12); }
+@keyframes swap { from { opacity: 0; translate: 0 8px; } }
+.fit-result.swap { animation: swap .4s var(--ease); }
+
+/* FAQ: smooth open/close where ::details-content is supported, plus an animated plus/minus */
+summary::after { transition: background-size .3s var(--ease), background-color .3s, transform .4s var(--ease-spring); }
+details[open] summary::after { transform: rotate(180deg); }
+summary:hover::after { transform: scale(1.1); }
+details[open] summary:hover::after { transform: rotate(180deg) scale(1.1); }
+details { transition: box-shadow .3s; }
+details:hover { box-shadow: 0 8px 22px rgba(0,0,0,.1); }
+@supports selector(::details-content) {
+  details::details-content { block-size: 0; overflow: clip; transition: block-size .4s var(--ease), content-visibility .4s allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+}
+
+/* form */
+input[type="text"], input[type="email"], input[type="url"], textarea { transition: border-color .2s, box-shadow .25s, background .2s; }
+input[type="text"]:focus, input[type="email"]:focus, input[type="url"]:focus, textarea:focus { border-color: var(--blue); background: #fff; box-shadow: 0 0 0 4px rgba(30, 102, 238, .25); outline: none; }
+.opt { transition: background .2s, transform .2s var(--ease-spring); }
+.opt:hover { transform: translateX(3px); }
+@keyframes slide-in { from { opacity: 0; translate: 0 -6px; } }
+.err { animation: slide-in .3s var(--ease); }
+.error-summary:not([hidden]) { animation: pop .45s var(--ease-spring); }
+@keyframes shake { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
+.shake { animation: shake .4s; }
+.step-in { animation: rise .5s var(--ease); }
+.done-check { width: 64px; height: 64px; color: #0b6b5f; display: block; margin-bottom: 12px; }
+.done-check circle { stroke-dasharray: 152; stroke-dashoffset: 152; animation: draw .7s var(--ease) .1s forwards; }
+.done-check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .45s var(--ease) .6s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* reduced motion: show everything, no movement */
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal, html.js .lessonbar.reveal { opacity: 1 !important; translate: none !important; clip-path: none !important; }
+  .progress { display: none; }
+  .card:hover, .track:hover, .steps-cards li:hover, .btn:hover, .lc:hover, .checks label:hover, .opt:hover { transform: none !important; }
+  .done-check circle, .done-check path { stroke-dashoffset: 0; }
+}
